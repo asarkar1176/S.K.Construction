@@ -1,0 +1,208 @@
+{
+  "entities": {
+    "SiteConfig": {
+      "title": "SiteConfig",
+      "description": "Global CMS configuration for S.K. Construction including branding, theme, hero, about, stats, navigation, footer, contact, and SEO metadata.",
+      "type": "object",
+      "properties": {
+        "brandName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "logoText": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "logoSvg": { "type": "string", "maxLength": 40000 },
+        "tagline": { "type": "string", "maxLength": 240 },
+        "theme": { "type": "object" },
+        "hero": { "type": "object" },
+        "intro": { "type": "object" },
+        "about": { "type": "object" },
+        "stats": { "type": "array" },
+        "navigation": { "type": "array" },
+        "footer": { "type": "object" },
+        "contact": { "type": "object" },
+        "seo": { "type": "object" },
+        "pagesContent": { "type": "object" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "updatedBy": { "type": "string", "maxLength": 128 }
+      },
+      "required": ["brandName", "logoText", "theme", "hero", "about", "contact", "seo", "updatedAt", "updatedBy"]
+    },
+    "ServiceItem": {
+      "title": "ServiceItem",
+      "description": "Core construction service offering managed via the CMS.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "order": { "type": "integer" },
+        "numberLabel": { "type": "string", "maxLength": 16 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "slug": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "summary": { "type": "string", "maxLength": 400 },
+        "description": { "type": "string", "maxLength": 4000 },
+        "deliverables": { "type": "array" },
+        "iconName": { "type": "string", "maxLength": 60 },
+        "imageUrl": { "type": "string", "maxLength": 2000 },
+        "imageAlt": { "type": "string", "maxLength": 240 },
+        "featured": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "order", "title", "slug", "summary", "description", "updatedAt"]
+    },
+    "ProjectItem": {
+      "title": "ProjectItem",
+      "description": "Construction portfolio project with category and status filters.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "slug": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "category": {
+          "type": "string",
+          "enum": [
+            "Construction Management",
+            "General Contracting",
+            "Property Development",
+            "Residential",
+            "Commercial",
+            "Renovation"
+          ]
+        },
+        "status": { "type": "string", "enum": ["Ongoing", "Completed"] },
+        "location": { "type": "string", "maxLength": 160 },
+        "completionDate": { "type": "string", "maxLength": 60 },
+        "areaSqFt": { "type": "string", "maxLength": 60 },
+        "summary": { "type": "string", "maxLength": 500 },
+        "description": { "type": "string", "maxLength": 5000 },
+        "clientName": { "type": "string", "maxLength": 140 },
+        "metrics": { "type": "string", "maxLength": 200 },
+        "imageUrl": { "type": "string", "maxLength": 250000 },
+        "imageAlt": { "type": "string", "maxLength": 240 },
+        "seoTitle": { "type": "string", "maxLength": 160 },
+        "seoDescription": { "type": "string", "maxLength": 320 },
+        "featured": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "slug", "category", "status", "location", "summary", "updatedAt"]
+    },
+    "BlogPost": {
+      "title": "BlogPost",
+      "description": "Construction insights and technical blog articles.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "slug": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "category": { "type": "string", "maxLength": 80 },
+        "excerpt": { "type": "string", "maxLength": 500 },
+        "content": { "type": "string", "maxLength": 20000 },
+        "authorName": { "type": "string", "maxLength": 120 },
+        "authorRole": { "type": "string", "maxLength": 120 },
+        "publishedDate": { "type": "string", "maxLength": 40 },
+        "status": { "type": "string", "enum": ["draft", "published"] },
+        "imageUrl": { "type": "string", "maxLength": 250000 },
+        "imageAlt": { "type": "string", "maxLength": 240 },
+        "seoTitle": { "type": "string", "maxLength": 160 },
+        "seoDescription": { "type": "string", "maxLength": 320 },
+        "readTime": { "type": "string", "maxLength": 40 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "slug", "category", "excerpt", "content", "status", "publishedDate", "updatedAt"]
+    },
+    "TestimonialItem": {
+      "title": "TestimonialItem",
+      "description": "Attributable client testimonial.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "clientName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "role": { "type": "string", "maxLength": 120 },
+        "organization": { "type": "string", "maxLength": 140 },
+        "projectType": { "type": "string", "maxLength": 100 },
+        "quote": { "type": "string", "minLength": 10, "maxLength": 1200 },
+        "outcomeMetric": { "type": "string", "maxLength": 160 },
+        "featured": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "clientName", "role", "organization", "quote", "updatedAt"]
+    },
+    "MediaAsset": {
+      "title": "MediaAsset",
+      "description": "Uploaded image or Nano Banana 3 layered SVG asset in the CMS Media Library.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "type": { "type": "string", "enum": ["image", "svg"] },
+        "url": { "type": "string", "maxLength": 300000 },
+        "svgContent": { "type": "string", "maxLength": 300000 },
+        "altText": { "type": "string", "maxLength": 240 },
+        "category": { "type": "string", "maxLength": 80 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "createdBy": { "type": "string", "maxLength": 128 }
+      },
+      "required": ["id", "title", "type", "altText", "createdAt", "createdBy"]
+    },
+    "EnquiryItem": {
+      "title": "EnquiryItem",
+      "description": "Customer quote request or contact form submission (PII protected, admin-read only).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "minLength": 5, "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "company": { "type": "string", "maxLength": 140 },
+        "serviceType": { "type": "string", "maxLength": 100 },
+        "projectBudget": { "type": "string", "maxLength": 80 },
+        "message": { "type": "string", "minLength": 5, "maxLength": 3000 },
+        "status": { "type": "string", "enum": ["new", "reviewed", "quoted", "archived"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "email", "serviceType", "message", "status", "createdAt"]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized CMS administrator profile.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 160 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "role": { "type": "string", "enum": ["admin"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/siteConfig/{configId}": {
+      "schema": { "$ref": "#/entities/SiteConfig" },
+      "description": "Global CMS site configuration document (main)."
+    },
+    "/services/{serviceId}": {
+      "schema": { "$ref": "#/entities/ServiceItem" },
+      "description": "Construction service catalog items."
+    },
+    "/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/ProjectItem" },
+      "description": "Construction project portfolio items."
+    },
+    "/posts/{postId}": {
+      "schema": { "$ref": "#/entities/BlogPost" },
+      "description": "Blog articles (published visible publicly, drafts visible to admins)."
+    },
+    "/testimonials/{testimonialId}": {
+      "schema": { "$ref": "#/entities/TestimonialItem" },
+      "description": "Client testimonials."
+    },
+    "/media/{mediaId}": {
+      "schema": { "$ref": "#/entities/MediaAsset" },
+      "description": "CMS media library images and editable layered SVGs."
+    },
+    "/enquiries/{enquiryId}": {
+      "schema": { "$ref": "#/entities/EnquiryItem" },
+      "description": "Customer quote and contact enquiries (public create, admin-only read/update/delete)."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Authorized CMS administrator UIDs."
+    }
+  }
+}

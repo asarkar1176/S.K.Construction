@@ -1,0 +1,8 @@
+{
+  "name": "S.K. Construction",
+  "description": "S.K. Construction — Construction Management, General Contracting, and Property Development website with an integrated CMS Admin Dashboard and Editable Layer Studio.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
